@@ -126,17 +126,26 @@ p {
   transition:
     background 0.2s ease,
     border-color 0.2s ease,
+    box-shadow 0.2s ease,
     transform 0.15s ease;
   white-space: nowrap;
 }
 
+/* background-origin: border-box stops the gradient repeating under the
+   transparent border (that was showing up as a lighter blue outline) */
 .btn-primary {
   background: linear-gradient(90deg, var(--royal-blue), var(--bright-blue));
+  background-origin: border-box;
   color: #fff;
 }
 .btn-primary:hover {
   background: linear-gradient(90deg, var(--electric-blue), var(--bright-blue));
-  transform: translateY(-1px);
+  background-origin: border-box;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(8, 124, 255, 0.38);
+}
+.btn-primary:active {
+  transform: scale(0.97);
 }
 
 .btn-outline {
@@ -145,7 +154,7 @@ p {
   border-color: var(--border-blue-gray);
 }
 .btn-outline:hover {
-  border-color: var(--electric-blue);
+  /* border-color: var(--electric-blue); */
   color: var(--electric-blue);
 }
 
@@ -164,26 +173,41 @@ p {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 0;
+  gap: 12px;
+  padding: 14px 0;
 }
 
+/* Logo + name */
 .brand {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
+  min-width: 0;
 }
-.brand img {
-  height: 40px;
+
+/* The global `img { max-width: 100% }` used to let the flex row squeeze the
+   logo's width while its height stayed fixed. flex-shrink: 0 stops that. */
+.brand-logo {
+  height: 44px;
   width: auto;
+  max-width: none;
+  flex-shrink: 0;
+  object-fit: contain;
 }
-.brand span {
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
   font-family: var(--font-head);
   font-weight: 800;
-  font-size: 1.1rem;
+  font-size: 1rem;
+  line-height: 1.05;
+  letter-spacing: 0.06em;
   color: var(--soft-white);
-  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
-.brand span b {
+.brand-text b {
   color: var(--electric-blue);
   font-weight: 800;
 }
@@ -208,22 +232,44 @@ p {
 .nav-cta {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
 }
 
+/* Let's talk button: filled pill, no outline */
+.nav-cta .btn-primary {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-size: 0.88rem;
+  box-shadow: 0 6px 18px rgba(8, 124, 255, 0.28);
+}
+.nav-cta .btn-primary:hover {
+  box-shadow: 0 8px 22px rgba(8, 124, 255, 0.38);
+}
+
+/* Menu button: soft round tap target, no bordered box */
 .nav-toggle {
   display: none;
-  background: none;
-  border: 1px solid var(--border-blue-gray);
+  background: rgba(255, 255, 255, 0.06);
+  border: 0;
   color: var(--soft-white);
-  font-size: 1.1rem;
   width: 40px;
   height: 40px;
-  border-radius: 8px;
+  padding: 10px;
+  line-height: 0;
+  border-radius: 50%;
   cursor: pointer;
   align-items: center;
   justify-content: center;
+  transition: background 0.2s ease;
 }
+.nav-toggle:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+.nav-toggle svg {
+  display: block;
+}
+
 /* Mobile Navigation */
 .mobile-nav {
   display: flex;
@@ -257,6 +303,7 @@ p {
 .mobile-nav a:last-child {
   border-bottom: none;
 }
+
 /* ---------- Hero ---------- */
 
 .hero {
@@ -457,6 +504,13 @@ p {
     rgba(20, 152, 255, 0.18),
     transparent 70%
   );
+  pointer-events: none;
+  z-index: 0;
+}
+/* keep the content above the glow so the button can be hovered and clicked */
+.cta-band > * {
+  position: relative;
+  z-index: 1;
 }
 .cta-band h2 {
   max-width: 460px;
@@ -686,6 +740,11 @@ p {
   .wrap {
     padding: 0 20px;
   }
+  .mobile-nav,
+  .mobile-nav.open {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
   .footer-bottom {
     flex-direction: column;
     gap: 8px;
@@ -698,7 +757,7 @@ p {
   }
 
   .nav-cta {
-    gap: 10px;
+    gap: 8px;
   }
 
   .hero-cta {
@@ -800,6 +859,21 @@ p {
   }
   .hero-art img {
     max-width: 200px;
+  }
+
+  /* Small-phone header */
+  .brand {
+    gap: 8px;
+  }
+  .brand-logo {
+    height: 38px;
+  }
+  .brand-text {
+    font-size: 0.88rem;
+  }
+  .nav-cta .btn-primary {
+    padding: 9px 16px;
+    font-size: 0.8rem;
   }
 }
 
